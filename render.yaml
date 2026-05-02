@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: landslide-india-api
+    runtime: python
+    plan: free
+
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn api:app --host 0.0.0.0 --port $PORT
+
+    envVars:
+      - key: MONGO_URI
+        sync: false          # Set manually in Render dashboard — never commit to git
+      - key: API_KEY
+        sync: false          # Set manually in Render dashboard — generate with: python -c "import secrets; print(secrets.token_urlsafe(32))"
+      - key: DB_NAME
+        value: landslide_db
+      - key: COLLECTION
+        value: articles
+      - key: PYTHON_VERSION
+        value: "3.11.0"
+
+    healthCheckPath: /health
